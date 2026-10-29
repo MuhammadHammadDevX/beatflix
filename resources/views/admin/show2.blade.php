@@ -1,0 +1,57 @@
+@extends('./admin/dashboard')
+@section('title','Show Videos')
+@section('content')
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-12 col-xl-12">
+            <div class="rounded h-100 p-4">
+                <h2 class="mb-4 text-center">SHOW PRODUCT</h2>
+                <form class="d-flex" action="">
+                    <input type="search" name="search" class="form-control" value="{{$search}}">
+                    <button type="submit" class="btn btn-danger">Search</button>
+                </form>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Genre</th>
+                            <th scope="col">Album</th>
+                            <th scope="col">Artist</th>
+                            <th scope="col">Year</th>
+                            <th scope="col">Language</th>
+                            <th scope="col">Music</th>
+                            <th scope="col">prod status</th>
+                            <th scope="col">action</th>
+                       
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ( $abc as $p )
+                            
+                        <tr>
+                         
+                            <td>{{$p->name}}</td>
+                            <td>{{$p->Genre}}</td>
+                            <td>{{$p->Album}}</td>
+                            <td>{{$p->Artist}}</td>
+                            <td>{{$p->Year}}</td>
+                            <td>{{$p->language}}</td>
+                            <td>
+                                <video controls src="{{asset('prod/' . $p->Music)}}" style="height:100px;"></video>
+                            </td>
+  <td>       <a href="/products/{{$p->id}}" class="btn btn-{{$p->status ? "success" : "danger"}}"> {{$p->status ? "enable" : "disable"}}</a></td>
+                           <td>
+                            <a href="/products/{{$p->id}}/edit" class="btn btn-warning">Update</a>
+                           </td>
+                           <td>
+                            <a href="/products/{{$p->id}}/delete" class="btn btn-danger">delete</a>
+                           </td>
+                        </tr>
+                      
+                    </tbody>
+                    @endforeach
+                </table>
+            </div>
+        </div>
+@endsection
