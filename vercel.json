@@ -10,7 +10,12 @@
     },
     "routes": [
         {
-            "handle": "filesystem"
+            "src": "/(css|js|img|audio|prod|build|fonts|admin|scss)/(.*)",
+            "dest": "/$1/$2"
+        },
+        {
+            "src": "/(style\\.css|style\\.css\\.map|oyoplayer\\.css|oyoplayer\\.js|favicon\\.ico|robots\\.txt)",
+            "dest": "/$1"
         },
         {
             "src": "/(.*)",
